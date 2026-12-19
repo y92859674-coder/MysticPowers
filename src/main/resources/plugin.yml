@@ -1,0 +1,58 @@
+name: MysticPowers
+main: dev.mysticpowers.MysticPowersPlugin
+version: '${project.version}'
+api-version: '1.21'
+description: Supernatural abilities with particle effects, sounds and cooldowns.
+authors: [MysticPowers]
+
+commands:
+  powers:
+    description: Open the abilities menu and manage abilities
+    usage: /<command> [help|list|select|use|give|remove|reload|info]
+    aliases: [mpowers]
+    permission: mysticpowers.use
+
+permissions:
+  mysticpowers.use:
+    description: Use /powers, open the menu and trigger abilities
+    default: true
+  mysticpowers.admin:
+    description: All administrative MysticPowers permissions
+    default: op
+    children:
+      mysticpowers.admin.give: true
+      mysticpowers.admin.remove: true
+      mysticpowers.admin.reload: true
+  mysticpowers.admin.give:
+    description: Give abilities to players
+    default: op
+  mysticpowers.admin.remove:
+    description: Remove abilities from players
+    default: op
+  mysticpowers.admin.reload:
+    description: Reload the configuration
+    default: op
+  mysticpowers.ability.*:
+    description: Allows every ability (ownership is still required)
+    default: true
+    children:
+      mysticpowers.ability.dash: true
+      mysticpowers.ability.blink: true
+      mysticpowers.ability.shockwave: true
+      mysticpowers.ability.speed-burst: true
+      mysticpowers.ability.energy-shield: true
+  mysticpowers.ability.dash:
+    description: Allows the Dash ability
+    default: true
+  mysticpowers.ability.blink:
+    description: Allows the Blink ability
+    default: true
+  mysticpowers.ability.shockwave:
+    description: Allows the Shockwave ability
+    default: true
+  mysticpowers.ability.speed-burst:
+    description: Allows the Speed Burst ability
+    default: true
+  mysticpowers.ability.energy-shield:
+    description: Allows the Energy Shield ability
+    default: true
